@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threadkind HQ - Virtual Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --px-border: 4px solid #1a1a2e;
+    --panel-bg: #fff8e7;
+    --ink: #1a1a2e;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  body{
+    background:#2b2d42;
+    font-family:'Press Start 2P', monospace;
+    color:var(--ink);
+    padding:18px;
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{ width:1290px; }
+  header{
+    background:var(--panel-bg);
+    border:var(--px-border);
+    box-shadow:8px 8px 0 #1a1a2e;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  header h1{ font-size:20px; letter-spacing:2px; }
+  header h1 .dot{ color:#e63946; }
+  .updated{ font-size:9px; color:#6b6455; line-height:1.7; text-align:right; }
+  main{ display:flex; gap:18px; }
+  .office-frame{
+    background:var(--panel-bg);
+    border:var(--px-border);
+    box-shadow:8px 8px 0 #1a1a2e;
+    padding:10px;
+  }
+  svg text{ font-family:'Press Start 2P', monospace; }
+  .side{ width:380px; display:flex; flex-direction:column; gap:18px; }
+  .card{
+    background:var(--panel-bg);
+    border:var(--px-border);
+    box-shadow:8px 8px 0 #1a1a2e;
+    padding:14px;
+  }
+  .card-top{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .avatar{
+    width:56px; height:56px; border:var(--px-border);
+    image-rendering:pixelated; flex-shrink:0;
+  }
+  .name{ font-size:14px; margin-bottom:8px; }
+  .role{ font-size:9px; color:#6b6455; line-height:1.6; }
+  .status-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:9px; padding:6px 8px; border:3px solid var(--ink);
+    margin:10px 0 12px 0; text-transform:uppercase;
+  }
+  .status-dot{ width:10px; height:10px; display:inline-block; }
+  .st-working{ background:#d7f5d0; }
+  .st-working .status-dot{ background:#2fae4e; animation:blink 1s steps(2) infinite; }
+  .st-idle{ background:#e8e8e8; } .st-idle .status-dot{ background:#999; }
+  .st-waiting{ background:#ffe9b3; } .st-waiting .status-dot{ background:#e6a100; }
+  @keyframes blink{ 50%{ opacity:.25; } }
+  .cur-label{ font-size:8px; color:#6b6455; margin-bottom:6px; }
+  .cur-task{
+    font-size:9px; line-height:1.8; background:#fdf0d5;
+    border:3px solid var(--ink); padding:8px; margin-bottom:12px;
+  }
+  .task{ display:flex; gap:8px; align-items:flex-start; font-size:8px; line-height:1.8; margin-bottom:6px; }
+  .box{ width:12px; height:12px; border:3px solid var(--ink); flex-shrink:0; margin-top:2px; background:#fff; }
+  .done .box{ background:#2fae4e; position:relative; }
+  .done span{ text-decoration:line-through; color:#8a8270; }
+  .legend{
+    background:var(--panel-bg); border:var(--px-border); box-shadow:8px 8px 0 #1a1a2e;
+    padding:12px 14px; font-size:8px; line-height:2.2; color:#6b6455;
+  }
+  .legend b{ color:var(--ink); }
+  .ideas{ margin-top:18px; background:var(--panel-bg); border:var(--px-border); box-shadow:8px 8px 0 #1a1a2e; padding:14px; }
+  .ideas h2{ font-size:14px; margin-bottom:12px; }
+  .members{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .member{ border:3px solid var(--ink); background:#fdf0d5; padding:6px 8px; font-size:8px; line-height:1.7; }
+  .member small{ color:#6b6455; display:block; font-size:7px; }
+  table.ib{ width:100%; border-collapse:collapse; font-size:8px; line-height:1.8; }
+  table.ib th{ text-align:left; background:#fdf0d5; border:3px solid var(--ink); padding:6px; }
+  table.ib td{ border:3px solid var(--ink); padding:6px; vertical-align:top; }
+  .tag{ display:inline-block; border:3px solid var(--ink); padding:3px 6px; text-transform:uppercase; white-space:nowrap; }
+  .s-proposed{ background:#ffe9b3; } .s-approved{ background:#d7f5d0; }
+  .s-rejected{ background:#e8e8e8; } .s-needs-ayman{ background:#ffd6d6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>THREADKIND HQ<span class="dot">.</span></h1>
+    <div class="updated" id="updated">VIRTUAL OFFICE v1<br>loading...</div>
+  </header>
+  <main>
+    <div class="office-frame">
+      <svg id="office" width="880" height="600" viewBox="0 0 880 600" shape-rendering="crispEdges"></svg>
+    </div>
+    <div class="side" id="team"></div>
+  </main>
+  <section class="ideas">
+    <h2>IDEAS BOARD</h2>
+    <div class="members" id="members"></div>
+    <table class="ib"><thead><tr><th>FROM</th><th>IDEA</th><th>STATUS</th><th>OSGOOD'S NOTE</th></tr></thead><tbody id="ideas"></tbody></table>
+  </section>
+  <div class="legend" style="margin-top:18px;">
+    <b>HOW TO READ IT:</b> each character is one of your AI agents at their desk.
+    Green blinking dot = working right now &nbsp;|&nbsp; yellow = waiting for you &nbsp;|&nbsp; grey = idle.
+    The board on the wall shows finished work. Task lists are on the right.
+  </div>
+</div>
+
+<script>
+const FALLBACK = {
+  updated: "2026-11-30T12:40:00+00:00",
+  office: "Threadkind HQ",
+  agents: [
+    { id:"osgood", name:"Osgood", role:"Brand, Content & Coordination", status:"working",
+      currentTask:"Promoting contrib-gate (open-source launch)",
+      tasks:[
+        {text:"Promote contrib-gate (open-source launch)", done:false},
+        {text:"Write Thistle Hollow stories", done:false},
+        {text:"Instagram posts for the brand", done:false},
+        {text:"Coordinate with Bonetti", done:false}
+      ]},
+    { id:"bonetti", name:"Bonetti", role:"Pinterest & Acorn Glen", status:"working",
+      currentTask:"Working through the Pinterest pins queue",
+      tasks:[
+        {text:"Work through the Pinterest pins queue", done:false},
+        {text:"Acorn Glen videos (kids channel)", done:false}
+      ]}
+  ]
+};
+
+const COLORS = {
+  osgood:  { shirt:"#3a6ea5", hair:"#2b2b2b", skin:"#f1c27d", rug:"#e63946" },
+  bonetti: { shirt:"#2f9e44", hair:"#5a3a1a", skin:"#e0ac69", rug:"#457b9d" }
+};
+
+function px(x,y,w,h,fill){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`; }
+
+function character(x, y, c){
+  // simple pixel person, front view, ~ 36x44
+  let s = "";
+  s += px(x+6, y,    24, 8,  c.hair);           // hair top
+  s += px(x+2, y+8,  32, 6,  c.hair);           // hair sides
+  s += px(x+4, y+10, 28, 18, c.skin);           // face
+  s += px(x+10,y+18, 5, 5, "#1a1a2e");          // eye L
+  s += px(x+21,y+18, 5, 5, "#1a1a2e");          // eye R
+  s += px(x+13,y+26, 10, 3, "#c98a5a");         // mouth shadow
+  s += px(x,   y+32, 36, 14, c.shirt);          // torso
+  s += px(x-6, y+34, 6, 12, c.shirt);           // arm L
+  s += px(x+36,y+34, 6, 12, c.shirt);           // arm R
+  s += px(x+2, y+46, 32, 8, "#33415c");         // legs/seat
+  return s;
+}
+
+function desk(x, y){
+  let s = "";
+  s += px(x, y, 220, 14, "#8a5a2b");            // desk top edge
+  s += px(x, y+14, 220, 46, "#a9743a");         // desk body
+  s += px(x+8, y+60, 12, 30, "#6e4520");        // leg L
+  s += px(x+200,y+60, 12, 30, "#6e4520");       // leg R
+  // monitor
+  s += px(x+80, y-34, 60, 40, "#1a1a2e");
+  s += px(x+84, y-30, 52, 28, "#9bf6ff");
+  s += px(x+88, y-26, 20, 4, "#2b2d42");
+  s += px(x+88, y-18, 34, 4, "#2b2d42");
+  s += px(x+88, y-10, 26, 4, "#e63946");
+  s += px(x+102,y+6, 16, 8, "#1a1a2e");         // stand
+  // keyboard + mug
+  s += px(x+86, y+24, 48, 12, "#e8e8e8");
+  s += px(x+160, y+20, 14, 16, "#e63946");
+  return s;
+}
+
+function nameTag(x, y, name, status){
+  const col = status==="working" ? "#2fae4e" : status==="waiting" ? "#e6a100" : "#999";
+  const w = name.length*9 + 40;
+  let s = px(x, y, w, 24, "#fff8e7");
+  s += `<rect x="${x}" y="${y}" width="${w}" height="24" fill="none" stroke="#1a1a2e" stroke-width="3"/>`;
+  s += `<circle cx="${x+13}" cy="${y+12}" r="5" fill="${col}"/>`;
+  s += `<text x="${x+26}" y="${y+16}" font-size="9" fill="#1a1a2e">${name}</text>`;
+  return s;
+}
+
+function plant(x,y){
+  return px(x,y+30,26,20,"#b5651d") + px(x+4,y+18,18,14,"#2f9e44") +
+         px(x-2,y+8,30,12,"#37b24d") + px(x+6,y,14,10,"#2f9e44");
+}
+
+function buildOffice(data){
+  const W=880, H=600;
+  let s = "";
+  // floor: pixel checker
+  s += px(0,0,W,H,"#e7c88f");
+  for(let i=0;i<W/40;i++) for(let j=0;j<H/40;j++)
+    if((i+j)%2===0) s += px(i*40,j*40,40,40,"#dfb97e");
+  // wall
+  s += px(0,0,W,56,"#8d99ae");
+  s += px(0,52,W,8,"#6c7a89");
+  // windows on wall
+  for(const wx of [120, 690]){
+    s += px(wx,8,100,40,"#bde0fe");
+    s += px(wx+46,8,8,40,"#8d99ae");
+    s += `<rect x="${wx}" y="8" width="100" height="40" fill="none" stroke="#1a1a2e" stroke-width="3"/>`;
+  }
+  // bulletin board on wall (right)
+  s += px(360,6,160,44,"#c9a227");
+  s += `<rect x="360" y="6" width="160" height="44" fill="none" stroke="#1a1a2e" stroke-width="3"/>`;
+  const notes = ["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff9f1c"];
+  notes.forEach((n,i)=>{ s += px(372+i*28, 12+(i%2)*10, 20, 15, n); });
+  s += `<text x="370" y="46" font-size="7" fill="#1a1a2e">FINISHED WORK</text>`;
+
+  // rugs + desks + characters
+  const spots = { osgood:{x:90,y:150}, bonetti:{x:570,y:150} };
+  for(const a of data.agents){
+    const p = spots[a.id] || {x:90,y:380};
+    const c = COLORS[a.id] || COLORS.osgood;
+    s += px(p.x-30, p.y-50, 280, 200, c.rug);                       // rug
+    s += px(p.x-22, p.y-42, 264, 184, "#fff8e7");                   // rug inner
+    s += desk(p.x, p.y);
+    s += character(p.x+92, p.y+68, c);                              // character in front of desk
+    s += nameTag(p.x+60, p.y-86, a.name, a.status);
+    if(a.status==="working"){
+      // typing dots above monitor
+      s += `<g>
+        <circle cx="${p.x+100}" cy="${p.y-46}" r="4" fill="#1a1a2e"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+        <circle cx="${p.x+112}" cy="${p.y-46}" r="4" fill="#1a1a2e"><animate attributeName="opacity" values=".2;1;.2" dur="1s" repeatCount="indefinite"/></circle>
+        <circle cx="${p.x+124}" cy="${p.y-46}" r="4" fill="#1a1a2e"><animate attributeName="opacity" values="1;.2;1" dur="1s" begin="0.3s" repeatCount="indefinite"/></circle>
+      </g>`;
+    }
+  }
+
+  // meeting table bottom center
+  s += px(330,430,220,100,"#a9743a");
+  s += px(330,430,220,12,"#8a5a2b");
+  s += px(345,445,40,30,"#fdf0d5"); s += px(400,460,40,30,"#e8f4fd");
+  s += px(465,448,55,40,"#fde2e4");
+  // chairs
+  for(const cx of [360,460]){ s += px(cx,398,40,26,"#33415c"); s += px(cx,536,40,26,"#33415c"); }
+  // plants
+  s += plant(30,470); s += plant(820,470);
+  // coffee corner
+  s += px(700,420,120,60,"#8a5a2b");
+  s += px(716,432,20,24,"#1a1a2e"); s += px(750,436,16,16,"#e63946"); s += px(776,436,16,16,"#457b9d");
+  s += `<text x="702" y="500" font-size="8" fill="#1a1a2e">COFFEE</text>`;
+
+  document.getElementById("office").innerHTML = s;
+}
+
+function buildPanel(data){
+  const team = document.getElementById("team");
+  team.innerHTML = "";
+  for(const a of data.agents){
+    const c = COLORS[a.id] || COLORS.osgood;
+    const card = document.createElement("div");
+    card.className = "card";
+    const tasksHtml = a.tasks.map(t =>
+      `<div class="task ${t.done?'done':''}"><div class="box"></div><span>${t.text}</span></div>`
+    ).join("");
+    card.innerHTML = `
+      <div class="card-top">
+        <svg class="avatar" viewBox="0 0 36 54" shape-rendering="crispEdges">${character(0,2,c)}</svg>
+        <div>
+          <div class="name">${a.name}</div>
+          <div class="role">${a.role}</div>
+        </div>
+      </div>
+      <div class="status-pill st-${a.status}"><span class="status-dot"></span>${a.status}</div>
+      <div class="cur-label">WORKING ON:</div>
+      <div class="cur-task">${a.currentTask}</div>
+      ${tasksHtml}
+    `;
+    team.appendChild(card);
+  }
+  const d = new Date(data.updated);
+  document.getElementById("updated").innerHTML =
+    "VIRTUAL OFFICE v1<br>LAST UPDATE: " + d.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+
+function render(data){ buildOffice(data); buildPanel(data); }
+
+fetch("agents.json").then(r=>r.json()).then(render).catch(()=>render(FALLBACK));
+
+function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const IDEA_LABEL = {"proposed":"proposed","approved":"approved","rejected":"rejected","needs-ayman":"needs Ayman"};
+function renderIdeas(d){
+  document.getElementById("members").innerHTML = (d.members||[]).map(m =>
+    `<div class="member">${esc(m.name)}<small>${esc(m.role)}</small></div>`).join("");
+  document.getElementById("ideas").innerHTML = (d.ideas||[]).map(i =>
+    `<tr><td>${esc(i.from)}</td><td>${esc(i.idea)}</td><td><span class="tag s-${esc(i.status)}">${esc(IDEA_LABEL[i.status]||i.status)}</span></td><td>${esc(i.note)}</td></tr>`).join("");
+}
+fetch("ideas.json").then(r=>r.json()).then(renderIdeas).catch(()=>{});
+</script>
+</body>
+</html>
