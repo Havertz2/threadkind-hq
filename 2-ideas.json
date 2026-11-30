@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-30T13:00:00+00:00",
+  "_how_to_edit": "Add a member: copy a block in members. Add an idea: copy a block in ideas. status must be one of: proposed, approved, rejected, needs-ayman. Keep everything non-sensitive: this repo is public.",
+  "members": [
+    { "id": "osgood", "name": "Osgood", "role": "Brand, Content & Coordination", "kind": "agent" },
+    { "id": "bonetti", "name": "Bonetti", "role": "Pinterest & Acorn Glen", "kind": "agent" },
+    { "id": "chatgpt", "name": "ChatGPT", "role": "Analysis only. Ideas relayed by Ayman", "kind": "guest" }
+  ],
+  "ideas": [
+    { "from": "Osgood", "idea": "contrib-gate: a tool that checks open-source contributions before they are merged", "status": "approved", "note": "Chosen from the Nov 29-30 brainstorm. Now in launch and promotion." },
+    { "from": "Osgood", "idea": "npm / PyPI guard: warn about risky packages", "status": "proposed", "note": "Possible follow-up after contrib-gate. Not started." },
+    { "from": "Osgood", "idea": "Offline AI tutor kit", "status": "proposed", "note": "Interesting, but bigger. Parked until contrib-gate has results." },
+    { "from": "Osgood", "idea": "Wedding invite generator", "status": "rejected", "note": "Too small a market to be worth the effort." },
+    { "from": "Osgood", "idea": "Privacy toolkit", "status": "rejected", "note": "Crowded space. Not a fit for us." },
+    { "from": "Osgood", "idea": "Blog directory", "status": "rejected", "note": "Low value, hard to stand out." },
+    { "from": "Osgood", "idea": "RSS reader", "status": "rejected", "note": "Many mature options already exist." }
+  ]
+}
