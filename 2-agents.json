@@ -1,0 +1,30 @@
+{
+  "updated": "2026-11-30T12:40:00+00:00",
+  "office": "Threadkind HQ",
+  "agents": [
+    {
+      "id": "osgood",
+      "name": "Osgood",
+      "role": "Brand, Content & Coordination",
+      "status": "working",
+      "currentTask": "Promoting contrib-gate (open-source launch)",
+      "tasks": [
+        { "text": "Promote contrib-gate (open-source launch)", "done": false },
+        { "text": "Write Thistle Hollow stories", "done": false },
+        { "text": "Instagram posts for the brand", "done": false },
+        { "text": "Coordinate with Bonetti", "done": false }
+      ]
+    },
+    {
+      "id": "bonetti",
+      "name": "Bonetti",
+      "role": "Pinterest & Acorn Glen",
+      "status": "working",
+      "currentTask": "Working through the Pinterest pins queue",
+      "tasks": [
+        { "text": "Work through the Pinterest pins queue", "done": false },
+        { "text": "Acorn Glen videos (kids channel)", "done": false }
+      ]
+    }
+  ]
+}
